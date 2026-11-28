@@ -22,11 +22,12 @@ const BottomBar: React.FC<Props> & BottomBarSubComponent = ({
       if (!React.isValidElement(child)) {
         return null;
       }
-      const childProps = child.props;
+      const item = child as React.ReactElement<ItemProps>;
+      const childProps = item.props;
       const childValue =
-        childProps.value === undefined ? childIndex : childProps.value;
+        childProps.value === undefined ? String(childIndex) : childProps.value;
 
-      return React.cloneElement(child, {
+      return React.cloneElement(item, {
         onChange,
         selected: childValue === value,
         value: childValue
